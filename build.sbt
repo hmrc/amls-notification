@@ -44,4 +44,7 @@ lazy val microservice = Project(appName, file("."))
   .settings(Global / lintUnusedKeysOnLoad := false)
   .settings(scalacOptions += "-Wconf:src=routes/.*:s")
   .disablePlugins(JUnitXmlReportPlugin)
+excludeDependencies ++= Seq(
+  ExclusionRule("com.rabbitmq", "amqp-client")
+)
 
